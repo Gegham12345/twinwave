@@ -1,0 +1,9 @@
+BEGIN:VCARD
+VERSION:4.0
+N:Սարգսյան;Անի;;;
+FN:Անի Սարգսյան
+TEL;TYPE=cell;VALUE=uri:tel:+12025550124
+EMAIL;TYPE=work:ani@example.test
+NOTE:First line\nSecond line\, with a folded
+ continuation
+END:VCARD

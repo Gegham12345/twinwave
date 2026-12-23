@@ -1,0 +1,4 @@
+Twinwave • UTF-8 transfer sample
+Բարև, Երևան
+Literal characters → , ; : % & \ |
+If the original and exported files have equal SHA-256 digests, the bytes match.

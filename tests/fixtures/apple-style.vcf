@@ -1,0 +1,13 @@
+BEGIN:VCARD
+VERSION:3.0
+N:Rivera;Alex;;;
+FN:Alex Rivera
+item1.TEL;type=CELL;type=VOICE;type=pref:+1-202-555-0123
+item1.X-ABLabel:_$!<Mobile>!$_
+item2.EMAIL;type=INTERNET:alex@example.test
+item2.X-ABLabel:Studio
+ADR;TYPE=home:;;14\, Test Street;Yerevan;;;Armenia
+ORG:Sample Studio;Design
+TITLE:Designer
+BDAY;X-APPLE-OMIT-YEAR=1604:1604-02-29
+END:VCARD

@@ -1,0 +1,33 @@
+Twinwave USB migration    0.10 to 0.11.1
+
+Who needs this
+
+Use the USB kit if your cards or inbox are still in the Twinwave 0.10 debug app on your Pixel. The kit includes 0.11.1. You do not need to install a separate APK first.
+
+If you only have 0.11, installing the supplied 0.11.1 APK directly updates it. No cable is needed for that update.
+
+Keep 0.10 installed. Uninstalling removes the data the helper needs. Its signing key differs from the new app, so the helper keeps the original installation as a disabled backup if you choose HIDE. Android Settings may still list the disabled copy.
+
+What you need
+
+1. Use your own trusted computer with Python 3.9 or later and a USB data cable. Download Python if needed from https://www.python.org/downloads/
+2. Get Android SDK Platform Tools from https://developer.android.com/tools/releases/platform-tools and extract it. Put the folder named platform-tools next to migrate.py. You can skip this if adb is already installed and on PATH. Android Studio is not required.
+3. On the Pixel, open Settings > About phone and tap Build number seven times to enable Developer options if needed. In Settings > System > Developer options enable USB debugging. Keep the Pixel unlocked in the owner profile. Connect only that phone. Approve debugging only for the trusted computer.
+
+Run the helper
+
+1. Extract the whole Twinwave USB kit first. Save unfinished edits on both apps. The helper stops them before copying.
+2. On Windows double-click Start-Windows.cmd. On macOS or Linux open a terminal in this folder and run python3 migrate.py. If the debugging prompt appears late, approve it and start the script again.
+3. Type COPY to install 0.11.1 or update 0.11, then copy the saved profiles, inbox and compatible background preferences. Keep the cable connected. The tool sends no contacts to a server and makes no contact file on the computer.
+4. Review Profiles and Inbox in 0.11.1. Only if everything looks right, type HIDE on the computer. This disables the 0.10 app and removes its launcher icon. Press Enter instead to keep both available. Neither option uninstalls either app.
+5. Open Background exchange in 0.11.1 and review the card before enabling sharing. Approve any desired notification or display permissions again. Re-add the Quick Settings tile if applicable. Turn off USB debugging and revoke debugging authorizations on the Pixel when finished.
+
+Safety and recovery
+
+The helper uses Android's debugging tools only for these specific debug builds. It checks the APK hashes and verifies the copied files. It preserves existing 0.11 settings and stops for differing contacts sharing a file ID. Manual copies with different IDs may appear as duplicate people. The current host cache, in-progress invitations, permissions and notifications do not transfer. A custom static page must be updated to the bundled 0.11.1 template.
+
+An interruption can leave a partial set of copied cards. Both installations remain available. Reconnect and run again. If an operation stops after force-stop, open the desired app again and review its sharing switch. Keep only one background exchange active.
+
+To undo HIDE, use Settings > Apps > Twinwave > Enable for the disabled 0.10 installation or run python3 migrate.py --restore (Windows equivalent py -3 migrate.py --restore). This does not undo changes you made later in 0.11.1.
+
+The script was tested against simulated private app directories. USB behavior on a physical Pixel remains to be verified.

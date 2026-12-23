@@ -1,0 +1,7 @@
+<resources>
+    <string name="app_name" translatable="false">Twinwave 0.18</string>
+    <style name="AppTheme" parent="android:style/Theme.Material.Light.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+</resources>

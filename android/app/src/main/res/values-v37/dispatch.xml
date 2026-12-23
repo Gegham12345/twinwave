@@ -1,0 +1,4 @@
+<resources>
+    <bool name="new_nfc_dispatch">true</bool>
+    <bool name="legacy_nfc_dispatch">false</bool>
+</resources>

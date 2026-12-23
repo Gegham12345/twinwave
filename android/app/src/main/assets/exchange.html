@@ -1,0 +1,582 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f2f6f3" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#090f10" media="(prefers-color-scheme: dark)">
+<meta name="referrer" content="no-referrer">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="format-detection" content="telephone=no">
+<meta name="twinwave" content="exchange-1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'sha256-njfCZqnTESecwT/Hmm7J86CvrWvH95tzH/x9oiPnGqs='; connect-src https://ppng.io; img-src data: blob:; media-src blob:; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Twinwave · Tap to share</title>
+<style>
+*{box-sizing:border-box} [hidden]{display:none!important}
+:root{font:16px/1.4 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:#f6f5ef;color:#102f29;--muted:#516360;--green:#096450}
+body{margin:0;padding:max(16px,env(safe-area-inset-top)) 18px max(22px,env(safe-area-inset-bottom))}
+main{max-width:450px;margin:auto}
+header,.row,.top,.meta{display:flex;align-items:center;gap:9px}
+header{padding:4px 3px 18px;font-weight:740;font-size:18px;letter-spacing:-.65px}
+header svg{width:29px;height:29px}
+#timer{margin-left:auto;font-weight:600;font-size:13px;font-variant-numeric:tabular-nums;color:var(--green);letter-spacing:0;background:#e0eee5;padding:5px 12px;border-radius:20px}
+h1,h2,p{margin:0} h1{font-size:clamp(23px,6.5vw,29px);line-height:1.1;letter-spacing:-1px} h2{font-size:23px;line-height:1.16;letter-spacing:-.8px}
+a,button,input,summary{-webkit-tap-highlight-color:transparent}
+button,.btn{display:flex;align-items:center;justify-content:center;gap:7px;font:inherit;font-weight:660;border:0;outline-offset:3px;width:100%;min-height:48px;border-radius:28px;background:var(--green);color:white;padding:10px 12px;text-decoration:none;cursor:pointer}
+button:active,.btn:active{transform:scale(.986)} button:disabled{opacity:.58;cursor:wait}
+:focus-visible{outline:3px solid #3477c2;outline-offset:3px}
+#card,#status,#done{position:relative;isolation:isolate;overflow:hidden;overflow-wrap:anywhere;background:#123f35;color:white;border-radius:30px 30px 10px 30px;padding:21px}
+#status{padding:42px 24px} #status p,#done p,#job{color:#d4e9df;font-size:15px;margin-top:6px} #status h1{margin-top:23px}
+#links svg{vertical-align:middle;margin-left:5px;width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#card .top{gap:14px}.top>div{min-width:0}
+.avatar{display:grid;place-items:center;width:54px;height:54px;border-radius:50% 50% 18% 50%;color:#143d30;background:#cef697;flex:none;font-size:23px;font-weight:740}
+#info{margin:14px 0 0;display:grid;gap:5px}
+#info a{color:#fff;text-decoration:none;display:flex;align-items:center;gap:9px;width:fit-content;max-width:100%;font-size:16px}
+#info svg{flex:none;color:#b3e39e}
+#save{background:#d6faa1;color:#173e35;min-height:44px;margin-top:17px}
+#reply{margin-top:12px;padding:20px 19px 14px;border-radius:11px 28px 28px;background:#fff;box-shadow:0 1px 3px #37554d16}
+#how{font-size:15px;line-height:1.4;color:#435650;margin:7px 0 14px}
+label{display:block;font-weight:600;font-size:13px;color:#304b43}
+input{margin:3px 0 9px;border-radius:13px;width:100%;font:inherit;font-size:17px;font-weight:400;background:#f5f7f4;min-height:45px;padding:9px 12px;color:#122c25;border:1px solid #dce3df}
+input:focus{border-color:var(--green);outline:2px solid #23786422}
+#share{margin-top:5px}
+#pick{margin-bottom:12px}
+.secondary{color:var(--green);background:#e6f1eb}
+#skip{background:transparent;color:var(--green);font-weight:620;min-height:42px;font-size:15px;margin-top:2px;padding:6px}
+#feedback,#help{color:#963824;font-weight:520;font-size:14px;margin:6px 1px}
+#feedback:empty,#help:empty{display:none}
+#done{margin-top:12px;background:#e2eedb;color:#17382c;padding:23px}
+#done p{color:#38554a}
+details,.privacy{font-size:13px;line-height:1.47;color:var(--muted);margin:12px 7px}
+summary{cursor:pointer;font-weight:660}
+details p{margin-top:6px}
+#card{background:linear-gradient(125deg,#123f35,#126952);--accent:#d6faa1}
+#card.Dusk{background:linear-gradient(125deg,#2c225b,#704288);--accent:#f9dbff;border-radius:12px 36px}
+#card.Ember{background:linear-gradient(125deg,#642527,#a74325);--accent:#ffe0a9;border-radius:32px 12px 32px 12px}
+#card.Ink{background:linear-gradient(125deg,#101728,#284866);--accent:#c1e8ff;border-radius:16px}
+#card #save,#card .avatar{background:var(--accent)}
+#card .avatar img{width:100%;height:100%;border-radius:inherit;object-fit:cover}
+#card #job{color:#fff;opacity:.9}
+#card #info svg{color:var(--accent)}
+#links{display:flex;gap:7px;flex-wrap:wrap}
+#links a{background:#ffffff21;color:white;border:1px solid #ffffff44;font-weight:600;text-decoration:none;padding:7px 12px;border-radius:20px;margin-top:10px;font-size:14px}
+article{margin-top:14px;padding:12px;border-radius:24px;background:white;overflow-wrap:anywhere}
+article img,article video{width:100%;max-height:58vh;border-radius:16px;object-fit:contain;margin-bottom:9px}
+progress{width:100%;margin-top:12px;accent-color:#d6faa1}
+:root{color-scheme:light dark;--glow:#76f6c0;--paper:#f2f6f3;--ink:#10251f;--muted:#49625a;--green:#095b4b;--surface:white;--on-btn:#fff;--secondary:#e2f1ea;--field:#f4f7f5;--stroke:#d7e3de;--danger:#992d23;color:var(--ink);background:var(--paper)}
+:root[data-glow="IRIS"]{--glow:#c2a6ff}
+:root[data-glow="SKY"]{--glow:#84d6ff}
+:root[data-glow="CORAL"]{--glow:#ffaa89}
+@media(prefers-color-scheme:dark){
+:root{--paper:#090f10;--surface:#16201f;--ink:#f3faf8;--muted:#b3c9c1;--green:#91e2c8;--on-btn:#062b21;--secondary:#223e36;--field:#0e1616;--stroke:#384945;--danger:#ffb6aa}
+}
+body{min-height:100vh;padding-left:max(16px,env(safe-area-inset-left));padding-right:max(16px,env(safe-area-inset-right))}
+header{gap:10px;font-size:21px;letter-spacing:-.9px;padding:2px 2px 17px}
+header>svg{color:var(--on-btn);background:var(--green);border-radius:16px 16px 6px 16px;width:36px;height:36px;padding:5px}
+#timer,.secondary{color:var(--green);background:var(--secondary)}
+#timer{padding:6px 12px}
+input{color:var(--ink);background:var(--field);border-color:var(--stroke)}
+input::placeholder{color:var(--muted);opacity:.8}
+article,#reply{background:var(--surface)}
+#how{color:var(--muted)}
+label{color:var(--ink)}
+#help,#feedback{color:var(--danger)}
+button,.btn{color:var(--on-btn);overflow-wrap:anywhere}
+#card #save{color:#17332e}
+#card,#status,#done{position:relative;overflow:hidden;isolation:isolate}
+#card{padding:21px 20px 18px}
+.ribbon{position:absolute;z-index:-1;inset:0;width:100%;height:100%;pointer-events:none;opacity:.23;stroke:var(--glow);fill:none;stroke-width:1.25}
+#status{background:radial-gradient(ellipse at 80% 0%,#25443f,transparent 68%),#091719;color:#fff;border-radius:30px 30px 10px 30px;padding:29px 24px}
+#status .ribbon{height:54%;opacity:.43;mask-image:linear-gradient(to right,transparent 25%,black);-webkit-mask-image:linear-gradient(to right,transparent 25%,black)}
+#status .mark{color:var(--glow)}
+#status h1{margin:16px 0 0}
+#status p{color:#e0efeb}
+#status .seal,#done .seal{display:none}
+#status.success .seal,#done.success .seal{display:grid;place-items:center;background:var(--glow);color:#091719;border-radius:50%;height:44px;width:44px;position:relative}
+#status.success .mark{display:none}
+.seal svg{height:28px;width:28px}
+#done{background:var(--surface);color:var(--ink);border-radius:12px 28px 28px;padding:20px}
+#done .seal{margin-bottom:13px}
+#done p{color:var(--muted)}
+#edge{position:fixed;z-index:2;inset:0 0 auto;height:52vh;pointer-events:none;overflow:hidden}
+#edge i{position:absolute;transform:translate(-50%,-50%) scale(.05);top:0;left:50%;width:110vmax;height:110vmax;border:2px solid var(--glow);border-radius:50%;opacity:0;box-shadow:0 0 40px var(--glow),inset 0 0 32px var(--glow)}
+#edge i:first-child{background:radial-gradient(ellipse at 50% 50%,var(--glow),transparent 58%)}
+#progress{margin-top:17px;display:block;border:0;height:9px;border-radius:9px;background:#ffffff2b;accent-color:var(--glow);overflow:hidden}
+#progress::-webkit-progress-bar{background:transparent}
+#progress::-webkit-progress-value{border-radius:9px;background:var(--glow)}
+#progress::-moz-progress-bar{border-radius:9px;background:var(--glow)}
+#files article{margin-top:10px}
+article img,article video{display:block}
+#reply{padding:18px 18px 10px}
+@media(prefers-reduced-motion:no-preference){
+#card{animation:arrive .78s cubic-bezier(.18,.76,.26,1);transform-origin:center bottom;position:relative;z-index:1}
+#files article{animation:fileArrival .72s cubic-bezier(.16,.95,.26,1.1);transform-origin:center top}
+#reply,#done{animation:reveal .49s .13s cubic-bezier(.18,.78,.27,1) backwards}
+#status.listening .mark{animation:float 1.45s ease-in-out infinite alternate}
+body.arrival #edge i,body.returned #edge i{animation:echo .96s cubic-bezier(.18,.58,.22,1) backwards}
+body.arrival #edge i:nth-child(2),body.returned #edge i:nth-child(2){animation-delay:.09s}
+body.arrival #edge i:last-child,body.returned #edge i:last-child{animation-delay:.18s}
+.success .seal{animation:seal .56s cubic-bezier(.19,.97,.34,1.44) both}
+.success .seal path{stroke-dasharray:27;animation:trace .36s .15s ease-out backwards}
+button,.btn{transition:transform .15s}
+@keyframes arrive{0%{opacity:0;transform:perspective(760px) translateY(min(43vh,340px)) rotateX(-13deg) scale(.84)}66%{opacity:1;transform:perspective(760px) translateY(-7px) rotateX(1deg) scale(1.007)}100%{transform:none}}
+@keyframes fileArrival{0%{opacity:0;transform:perspective(640px) translateY(-108px) rotateX(16deg) scale(.6)}70%{opacity:1;transform:perspective(640px) translateY(3px) rotateX(0deg) scale(1.008)}100%{transform:none}}
+@keyframes echo{0%{transform:translate(-50%,-50%) scale(.06);opacity:0}12%{opacity:.68}100%{transform:translate(-50%,-50%) scale(.93);opacity:0}}
+@keyframes reveal{from{opacity:0;transform:translateY(18px)}}
+@keyframes float{to{transform:translateY(6px);opacity:.68}}
+@keyframes seal{from{transform:scale(.1);opacity:0}}
+@keyframes trace{from{stroke-dashoffset:27}to{stroke-dashoffset:0}}
+}
+@media(prefers-reduced-motion:reduce){button:active,.btn:active{transform:none}}
+header{flex-wrap:wrap;gap:8px}header #timer{margin-left:0;font-size:12px;letter-spacing:0;padding:6px 9px}
+#language{background:var(--secondary);color:var(--green);border:none;border-radius:24px;padding:6px 8px;min-height:40px;max-width:125px;font:600 14px/1.1 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;cursor:pointer;margin-left:auto}
+#language option{background:var(--surface);color:var(--ink)}
+#language:focus-visible{outline:3px solid #3477c2}
+#reply,#tips,#done,article,.privacy,button,label{overflow-wrap:anywhere}
+#timer{white-space:nowrap}
+@media(max-width:410px){header #timer{margin-left:auto}header:has(#timer:not([hidden])) #language{max-width:94px}header{font-size:19px}}
+@media(max-width:374px){header #timer{flex-basis:100%;text-align:center}}
+#clipPanel{display:grid;gap:12px;margin-top:14px;background:var(--surface);border-radius:24px;padding:16px}
+#clipValue{margin:0;border-radius:14px;padding:16px;background:var(--secondary);color:var(--ink);font:500 18px/1.45 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;white-space:pre-wrap;overflow-wrap:anywhere;max-height:40vh;overflow:auto;user-select:text;-webkit-user-select:text;unicode-bidi:plaintext}
+#clipPanel button,#clipPanel a{margin:0;min-height:52px}
+#copyHint{font-size:15px;overflow-wrap:anywhere;color:var(--muted);text-align:center}
+#copyHint:empty{display:none}
+#openLink{background:var(--secondary);color:var(--green)}
+#appChoice{display:grid;gap:10px;margin:16px auto}
+#appChoice .btn,#appChoice button{margin:0;min-height:54px}
+#appChoice .secondary{color:var(--green);background:var(--secondary)}
+</style>
+</head>
+<body>
+<div id="edge" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+<header><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 10C8 -1 15 19 22 8 M2 16C8 5 15 25 22 14"/></svg>Twinwave<select id="language" aria-label="Language"><option value="hy">Հայերեն</option><option value="en" selected>English</option><option value="ru">Русский</option><option value="uk">Українська</option><option value="kk">Қазақша</option></select><span id="timer" hidden></span></header>
+<section id="status" role="status"><span aria-hidden="true" class="seal"><svg viewBox="0 0 24 24"><path d="M4 12l5.5 5.5L20 6.5" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><svg class="mark" width="53" height="53" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><path d="M2 10C8 -1 15 19 22 8 M2 16C8 5 15 25 22 14"/></svg><h1 id="headline">Tap to share</h1><p id="sub">Open an invitation from a nearby phone to get started.</p><progress aria-label="Transfer progress" id="progress" value="0" hidden></progress></section>
+<section id="appChoice" hidden>
+<a class="btn" id="openApp" rel="noreferrer" referrerpolicy="no-referrer">Open Twinwave</a>
+<button class="secondary" id="stayWeb" type="button">Continue in browser</button>
+</section>
+<section id="clipPanel" hidden>
+<pre dir="auto" id="clipValue" tabindex="0"></pre>
+<button type="button" id="copy">Copy</button>
+<p id="copyHint" role="status" aria-live="polite"></p>
+<a id="openLink" target="_blank" rel="noopener noreferrer" referrerpolicy="no-referrer" class="btn" hidden>Open link</a>
+</section>
+<section id="files" hidden></section>
+<section id="card" hidden>
+<div class="top"><span class="avatar" id="avatar" aria-hidden="true"></span><div><h1 id="person" dir="auto"></h1><p id="job" dir="auto"></p></div></div>
+<div id="info"></div><div id="links"></div>
+<a id="save" target="_blank" rel="noopener noreferrer" class="btn"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2"><circle cx="9" cy="8" r="4"/><path d="M2 21v-2a7 5 0 0 1 14 0v2M19 8v6m-3-3h6"/></svg><span id="saveText">Save contact</span></a>
+</section>
+<section id="reply" hidden>
+<h2>Share yours</h2>
+<p id="how">Tap <b>Name</b>, then <b>AutoFill Contact</b> above the keyboard. Choose your card and check what you’d like to send.</p>
+<button type="button" class="secondary" id="pick" hidden>Choose my contact</button>
+<form id="form" autocomplete="on" method="post">
+<label for="full">Name</label><input autocomplete="name" id="full" name="name" type="text" required maxlength="200" dir="auto" autocapitalize="words" placeholder="Full name">
+<label for="phone">Phone</label><input autocomplete="tel" id="phone" type="tel" name="tel" maxlength="60" placeholder="Phone number">
+<label for="mail">Email</label><input autocomplete="email" id="mail" type="email" name="email" autocapitalize="none" spellcheck="false" maxlength="240" placeholder="Email address">
+<p id="feedback" role="alert"></p>
+<button type="submit" id="share">Share my contact</button>
+<button type="button" id="skip">Just keep their card</button>
+</form>
+</section>
+<section id="done" hidden role="status"><span aria-hidden="true" class="seal"><svg viewBox="0 0 24 24"><path d="M4 12l5.5 5.5L20 6.5" stroke="currentColor" fill="none" stroke-width="2.7" stroke-linecap="round" stroke-linejoin="round"/></svg></span><h2 id="result"></h2><p id="detail"></p></section>
+<details id="tips" hidden><summary>Don’t see AutoFill Contact?</summary><p>On iPhone, open Settings → Apps → Safari → AutoFill. Enable Use Contact Info and select your card under My Info. Come back and tap Name. You can also keep their card without sharing yours.</p></details>
+<p id="privacy" class="privacy" hidden>Only share with the person beside you. Your name and the fields you leave filled are sent when you tap Share. Twinwave encrypts the exchange through ppng.io. Trust the page host before sharing.</p>
+</main>
+<script>
+'use strict';
+(async()=>{
+const el=id=>document.getElementById(id), enc=new TextEncoder(), dec=new TextDecoder('utf-8',{fatal:true});
+// Page language belongs to the recipient. A change only redraws interface copy.
+// File names, form values, metadata, card fields and active network requests stay intact.
+const catalog={"Language":["Լեզու","Язык","Мова","Тіл"],"Tap to share":["Փոխանցել հպումով","Обмен касанием","Обмін дотиком","Жанасып бөлісу"],"Open an invitation from a nearby phone to get started.":["Սկսելու համար բացեք մոտակա հեռախոսի հրավերը։","Чтобы начать, откройте приглашение с телефона рядом.","Щоб почати, відкрийте запрошення з телефона поруч.","Бастау үшін жақын телефоннан келген шақыруды ашыңыз."],"Transfer progress":["Փոխանցման ընթացքը","Ход передачи","Перебіг передачі","Тасымалдау барысы"],"Save contact":["Պահել կոնտակտը","Сохранить контакт","Зберегти контакт","Контактіні сақтау"],"Share yours":["Ուղարկեք ձեր կոնտակտը","Поделитесь своим контактом","Поділіться своїм контактом","Контактіңізбен бөлісіңіз"],"Tap Name, then AutoFill Contact above the keyboard. Choose your card and check what you’d like to send.":["Սեղմեք «Անուն», ապա ստեղնաշարի վերևում՝ «AutoFill Contact»։ Ընտրեք ձեր քարտը և ստուգեք ուղարկվող տվյալները։","Нажмите «Имя», затем «Автозаполнение контакта» над клавиатурой. Выберите карточку и проверьте данные перед отправкой.","Натисніть «Ім’я», а потім «Автозаповнення контакту» над клавіатурою. Виберіть картку й перевірте дані перед надсиланням.","«Аты» өрісін, содан соң пернетақта үстіндегі «Контактіні автотолтыру» түймесін басыңыз. Карточкаңызды таңдап, деректерді тексеріңіз."],"Choose my contact":["Ընտրել իմ կոնտակտը","Выбрать мой контакт","Вибрати мій контакт","Контактімді таңдау"],"Name":["Անուն","Имя","Ім’я","Аты"],"Full name":["Անուն, ազգանուն","Имя и фамилия","Ім’я та прізвище","Аты-жөні"],"Phone":["Հեռախոս","Телефон","Телефон","Телефон"],"Phone number":["Հեռախոսահամար","Номер телефона","Номер телефону","Телефон нөмірі"],"Email":["Էլ․ փոստ","Эл. почта","Ел. пошта","Электрондық пошта"],"Email address":["Էլ․ հասցե","Адрес почты","Адреса пошти","Пошта мекенжайы"],"Share my contact":["Ուղարկել իմ կոնտակտը","Отправить мой контакт","Надіслати мій контакт","Контактімді жіберу"],"Just keep their card":["Միայն պահել ստացված քարտը","Только оставить карточку","Лише залишити картку","Тек алған карточканы қалдыру"],"Don’t see AutoFill Contact?":["«AutoFill Contact»-ը չե՞ք տեսնում։","Нет автозаполнения контакта?","Немає автозаповнення контакту?","Автотолтыру көрінбейді ме?"],"On iPhone, open Settings → Apps → Safari → AutoFill. Enable Use Contact Info and select your card under My Info. Come back and tap Name. You can also keep their card without sharing yours.":["iPhone-ում բացեք Settings → Apps → Safari → AutoFill։ Միացրեք Use Contact Info-ն և My Info-ում ընտրեք ձեր քարտը։ Վերադարձեք ու սեղմեք «Անուն»։ Կարող եք պահել ստացված քարտն առանց ձերն ուղարկելու։","На iPhone откройте Настройки → Приложения → Safari → Автозаполнение. Включите «Данные контакта» и выберите карточку в «Мои данные». Вернитесь и нажмите «Имя». Можно оставить полученную карточку без отправки своей.","На iPhone відкрийте Параметри → Програми → Safari → Автозаповнення. Увімкніть дані контакту та виберіть картку в «Мої дані». Поверніться й натисніть «Ім’я». Отриману картку можна залишити, не надсилаючи своєї.","iPhone құрылғысында Параметрлер → Қолданбалар → Safari → Автотолтыру тармағын ашыңыз. Контакт деректерін қосып, «Менің деректерім» ішінен карточкаңызды таңдаңыз. Оралып, «Аты» өрісін басыңыз. Өз деректеріңізді жібермей, алған карточканы қалдыра аласыз."],"Only share with the person beside you. Your name and the fields you leave filled are sent when you tap Share. Twinwave encrypts the exchange through ppng.io. Trust the page host before sharing.":["Կիսվեք միայն ձեր կողքին գտնվող անձի հետ։ Ուղարկելիս կփոխանցվեն ձեր անունը և լրացված դաշտերը։ Twinwave-ը գաղտնագրում է տվյալները և փոխանցում ppng.io-ով։ Համոզվեք, որ վստահում եք էջի հոսթինգին։","Делитесь только с человеком рядом. При отправке передаются имя и заполненные поля. Twinwave шифрует данные и передаёт их через ppng.io. Убедитесь, что доверяете хостингу страницы.","Діліться лише з людиною поруч. Під час надсилання передаються ім’я й заповнені поля. Twinwave шифрує дані та передає їх через ppng.io. Переконайтеся, що довіряєте хостингу сторінки.","Жаныңыздағы адаммен ғана бөлісіңіз. Жібергенде атыңыз бен толтырылған өрістер беріледі. Twinwave деректерді шифрлап, ppng.io арқылы жібереді. Бет хостингіне сенетініңізге көз жеткізіңіз."],"A private yes/no signal tells the sender whether to show Tap assist. Your phone model stays in this browser.":["Ուղարկողին մասնավոր «այո/ոչ» ազդանշան է փոխանցվում՝ օգնականը ցուցադրելու համար։ Ձեր հեռախոսի մոդելը մնում է դիտարկիչում։","Приватный сигнал «да/нет» указывает, показывать ли помощника отправителю. Модель телефона остаётся в браузере.","Приватний сигнал «так/ні» визначає, чи показувати помічника відправнику. Модель телефона залишається в браузері.","Жіберушіге көмекшіні көрсету туралы жеке «иә/жоқ» сигналы беріледі. Телефон моделі браузерде қалады."],"Invitation closed":["Հրավերն այլևս չի գործում","Приглашение закрыто","Запрошення закрито","Шақыру жабылды"],"Ask the sender for a fresh invitation.":["Խնդրեք ուղարկողին նոր հրավեր ուղարկել։","Попросите новое приглашение.","Попросіть нове запрошення.","Жіберушіден жаңа шақыру сұраңыз."],"{n} left":["Մնաց {n}","Осталось {n}","Залишилось {n}","{n} қалды"],"Receiving files · {n}":["Ստացվող ֆայլեր · {n}","Получение файлов · {n}","Отримання файлів · {n}","Файлдар алынуда · {n}"],"Keep this page open.":["Այս էջը բաց պահեք։","Не закрывайте страницу.","Не закривайте сторінку.","Бұл бетті жаппаңыз."],"Save {n}":["Պահել {n}","Сохранить {n}","Зберегти {n}","Сақтау · {n}"],"Download {n}":["Ներբեռնել {n}","Скачать {n}","Завантажити {n}","Жүктеп алу · {n}"],"Ready to save":["Պատրաստ է պահելու համար","Можно сохранить","Можна зберегти","Сақтауға дайын"],"Choose a file below before closing this page.":["Էջը փակելուց առաջ ընտրեք ֆայլը ստորև։","Выберите файл ниже, прежде чем закрыть страницу.","Виберіть файл нижче, перш ніж закрити сторінку.","Бетті жаппас бұрын төменнен файл таңдаңыз."],"Use keyboard autofill or enter the details you want to share.":["Օգտագործեք ստեղնաշարի ինքնալրացումը կամ մուտքագրեք ցանկալի տվյալները։","Используйте автозаполнение или введите данные, которыми хотите поделиться.","Скористайтеся автозаповненням або введіть дані, якими хочете поділитися.","Автотолтыруды қолданыңыз немесе бөліскіңіз келетін деректерді енгізіңіз."],"Choose your contact, then review the details before sending.":["Ընտրեք ձեր կոնտակտն ու ստուգեք տվյալներն ուղարկելուց առաջ։","Выберите свой контакт и проверьте данные перед отправкой.","Виберіть свій контакт і перевірте дані перед надсиланням.","Контактіңізді таңдап, жібермес бұрын деректерді тексеріңіз."],"You can use AutoFill in the Name field.":["«Անուն» դաշտում կարող եք օգտագործել ինքնալրացումը։","Используйте автозаполнение в поле «Имя».","Скористайтеся автозаповненням у полі «Ім’я».","«Аты» өрісінде автотолтыруды қолдана аласыз."],"Choose a name and at least a phone number or email.":["Նշեք անուն և առնվազն հեռախոսահամար կամ էլ․ հասցե։","Укажите имя и телефон или почту.","Укажіть ім’я та телефон або пошту.","Атыңыз бен телефонды не поштаны енгізіңіз."],"Check the number, or clear it to share just your email.":["Ստուգեք համարը կամ ջնջեք այն՝ միայն էլ․ հասցեն ուղարկելու համար։","Проверьте номер или очистите поле, чтобы отправить только почту.","Перевірте номер або очистьте поле, щоб надіслати лише пошту.","Нөмірді тексеріңіз немесе тек поштаны жіберу үшін өрісті тазалаңыз."],"Check the email, or clear it to share just your phone.":["Ստուգեք էլ․ հասցեն կամ ջնջեք այն՝ միայն համարը փոխանցելու համար։","Проверьте почту или очистите поле, чтобы отправить только номер.","Перевірте пошту або очистьте поле, щоб надіслати лише номер.","Поштаны тексеріңіз немесе тек нөмірді жіберу үшін өрісті тазалаңыз."],"Finishing…":["Ավարտվում է…","Завершение…","Завершення…","Аяқталуда…"],"Sharing…":["Ուղարկվում է…","Отправка…","Надсилання…","Жіберілуде…"],"All set":["Պատրաստ է","Готово","Готово","Дайын"],"Contact sent":["Կոնտակտն ուղարկվել է","Контакт отправлен","Контакт надіслано","Контакт жіберілді"],"Your details stayed on this phone.":["Ձեր տվյալները մնացին այս հեռախոսում։","Ваши данные остались на этом телефоне.","Ваші дані залишилися на цьому телефоні.","Деректеріңіз осы телефонда қалды."],"Check the details together on the other phone.":["Միասին ստուգեք տվյալները մյուս հեռախոսում։","Вместе проверьте данные на другом телефоне.","Разом перевірте дані на іншому телефоні.","Деректерді басқа телефонда бірге тексеріңіз."],"No confirmation":["Հաստատում չկա","Нет подтверждения","Немає підтвердження","Растау жоқ"],"Check the sending phone before trying again.":["Կրկին փորձելուց առաջ ստուգեք ուղարկողի հեռախոսը։","Перед повтором проверьте телефон отправителя.","Перед повторною спробою перевірте телефон відправника.","Қайталамас бұрын жіберуші телефонын тексеріңіз."],"Opening…":["Բացվում է…","Открытие…","Відкриття…","Ашылуда…"],"Keep both phones online.":["Երկու հեռախոսն էլ առցանց պահեք։","Оба телефона должны быть онлайн.","Обидва телефони мають бути онлайн.","Екі телефон да желіде болсын."],"Use Pixel sharing":["Օգտագործեք Pixel-ի փոխանցումը","Используйте обмен Pixel","Використайте обмін Pixel","Pixel алмасуын қолданыңыз"],"Open on a phone":["Բացեք հեռախոսով","Откройте на телефоне","Відкрийте на телефоні","Телефонда ашыңыз"],"Use built-in sharing between Pixels. No content was sent.":["Pixel-ների միջև օգտագործեք ներկառուցված փոխանցումը։ Ոչինչ չի ուղարկվել։","Используйте встроенный обмен Pixel. Ничего не отправлено.","Використайте вбудований обмін Pixel. Нічого не надіслано.","Pixel телефондарының кіріктірілген алмасуын пайдаланыңыз. Ештеңе жіберілмеді."],"Open a fresh link in your phone’s mobile browser.":["Բացեք նոր հղումը ձեր հեռախոսի դիտարկիչում։","Откройте новую ссылку в мобильном браузере.","Відкрийте нове посилання в мобільному браузері.","Жаңа сілтемені телефон браузерінде ашыңыз."],"Transfer interrupted":["Փոխանցումն ընդհատվել է","Передача прервана","Передачу перервано","Тасымалдау үзілді"],"Check both connections. Ask the sender for a fresh invitation.":["Ստուգեք երկու հեռախոսների կապը։ Խնդրեք նոր հրավեր ուղարկել։","Проверьте связь на обоих телефонах и запросите новое приглашение.","Перевірте зв’язок на обох телефонах і попросіть нове запрошення.","Екі телефонның байланысын тексеріп, жаңа шақыру сұраңыз."],"Text received":["Տեքստը ստացվել է","Текст получен","Текст отримано","Мәтін алынды"],"Tap Copy, then paste it anywhere.":["Սեղմեք «Պատճենել», ապա տեղադրեք տեքստը ցանկալի տեղում։","Нажмите «Копировать», затем вставьте текст куда нужно.","Натисніть «Копіювати», а потім вставте текст, де потрібно.","«Көшіру» түймесін басып, мәтінді қажет жерге қойыңыз."],"Copy":["Պատճենել","Копировать","Копіювати","Көшіру"],"Copied":["Պատճենված է","Скопировано","Скопійовано","Көшірілді"],"Open link":["Բացել հղումը","Открыть ссылку","Відкрити посилання","Сілтемені ашу"],"Touch and hold the text, then choose Copy.":["Սեղմած պահեք տեքստը և ընտրեք «Պատճենել»։","Нажмите и удерживайте текст, затем выберите «Копировать».","Натисніть і утримуйте текст, потім виберіть «Копіювати».","Мәтінді басып тұрып, «Көшіру» пәрменін таңдаңыз."],"Ready to paste.":["Կարող եք տեղադրել։","Теперь можно вставить текст.","Тепер можна вставити текст.","Енді мәтінді қоюға болады."],"Waiting for Twinwave…":["Սպասում ենք Twinwave-ին…","Ждём ответа Twinwave…","Чекаємо на відповідь Twinwave…","Twinwave жауабын күтеміз…"],"Saved in Twinwave → Contact inbox on the other phone.":["Պահվել է մյուս հեռախոսի Twinwave → Ստացված կոնտակտներ բաժնում։","На другом телефоне контакт сохранён в разделе Twinwave → Входящие контакты.","На іншому телефоні контакт збережено в розділі Twinwave → Вхідні контакти.","Екінші телефонда контакт Twinwave → Кіріс контактілері бөліміне сақталды."],"Check Twinwave → Contact inbox on the other phone. If empty, tap again.":["Մյուս հեռախոսում բացեք Twinwave → Ստացված կոնտակտներ։ Եթե դատարկ է, նորից հպեք հեռախոսները։","На другом телефоне откройте Twinwave → Входящие контакты. Если там пусто, повторите касание.","На іншому телефоні відкрийте Twinwave → Вхідні контакти. Якщо там порожньо, повторіть дотик.","Екінші телефонда Twinwave → Кіріс контактілері бөлімін тексеріңіз. Бос болса, телефондарды қайта жанастырыңыз."],"Open Twinwave":["Բացել Twinwave-ը","Открыть Twinwave","Відкрити Twinwave","Twinwave қолданбасын ашу"],"Continue in browser":["Շարունակել դիտարկիչում","Продолжить в браузере","Продовжити в браузері","Браузерде жалғастыру"],"Ready to receive":["Պատրաստ է ստանալու","Готово к приёму","Готово до отримання","Қабылдауға дайын"],"Choose how to open this transfer.":["Ընտրեք՝ ինչպես բացել փոխանցումը։","Выберите, где открыть передачу.","Виберіть, де відкрити передачу.","Тасымалды қайда ашатыныңызды таңдаңыз."]};
+const codes=['hy','ru','uk','kk'],supported=['en',...codes];
+const localePicker=el('language');
+const preferred=[...(navigator.languages||[]),navigator.language].filter(Boolean)
+ .map(tag=>tag.toLowerCase().split(/[-_]/)[0]).find(tag=>supported.includes(tag))||'en';
+localePicker.value=preferred;
+const labels=new Map();
+function local(key,n){
+ const row=Object.prototype.hasOwnProperty.call(catalog,key)?catalog[key]:null;
+ const phrase=(row&&row[codes.indexOf(localePicker.value)])||key;
+ return n===undefined?phrase:phrase.replace('{n}',()=>String(n));
+}
+function write(node,key,n){
+ if(typeof node==='string')node=el(node);
+ labels.set(node,[key,n]);node.textContent=local(key,n);
+}
+function repaint(){
+ document.documentElement.lang=localePicker.value;
+ document.title='Twinwave · '+local('Tap to share');
+ localePicker.setAttribute('aria-label',local('Language'));
+ el('progress').setAttribute('aria-label',local('Transfer progress'));
+ for(const [node,[key,n]] of labels)node.textContent=local(key,n);
+ for(const id of ['full','phone','mail'])el(id).placeholder=local(el(id).dataset.hint);
+}
+for(const node of document.querySelectorAll('#headline,#sub,#saveText,#reply h2,#how,#pick,label,#share,#skip,#tips summary,#tips p,#privacy,#copy,#openLink')){
+ labels.set(node,[node.textContent.trim(),undefined]);
+}
+for(const id of ['full','phone','mail'])el(id).dataset.hint=el(id).placeholder;
+for(const id of ['openApp','stayWeb'])labels.set(el(id),[el(id).textContent.trim(),undefined]);
+localePicker.addEventListener('change',repaint);
+repaint();
+// Draw the same folded wave as the sender. No external fonts, artwork or scripts.
+for(const id of ['status','card']){
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.setAttribute('viewBox','0 0 360 240');svg.setAttribute('aria-hidden','true');
+ svg.setAttribute('preserveAspectRatio','none');svg.setAttribute('class','ribbon');
+ for(let i=0;i<18;i++){
+  const n=i/17,path=document.createElementNS(svg.namespaceURI,'path');
+  path.setAttribute('d','M-10 '+(156+91*n)+' C108 '+(26+125*n)+' 173 '+(394-226*n)+' 375 '+(38+120*n));
+  svg.append(path);
+ }
+ el(id).prepend(svg);
+}
+function echo(name){
+ document.body.className='';
+ void el('edge').offsetWidth;
+ document.body.className=name;
+}
+const parts=/^#tw1\.([A-Za-z0-9_-]{32})\.([A-Za-z0-9_-]{43})\.(\d{13})(?:\.([cp]))?$/.exec(location.hash);
+if(!parts || window!==window.top)return;
+const tapQuery=new URLSearchParams(location.search);
+const senderTag=tapQuery.get('tap')||'';
+const stayWeb=tapQuery.get('browser')==='1';
+try{history.replaceState(null,'',location.pathname)}catch{}
+const [_,route,secret,exp,clipMode]=parts;
+const relay='https://ppng.io/'+route;
+const deadline=Number(exp), controller=new AbortController();
+let showAssist=false,receiptTarget='';
+let active=true, sending=false, timer=null, key;
+function message(h,p,n){write('headline',h,n);write('sub',p)}
+function finish(title,body){
+ el('appChoice').hidden=true;el('openApp').removeAttribute('href');
+ el('status').classList.remove('listening');
+ active=false;clearInterval(timer);controller.abort();el('timer').hidden=true;el('reply').hidden=true;el('form').reset();
+ el('tips').hidden=true;el('privacy').hidden=true;if(el('assistNote'))el('assistNote').hidden=true;
+ if(el('card').hidden){message(title,body);return}
+ if(title==='All set'||title==='Contact sent'){
+  el('done').classList.add('success');
+  if(title==='Contact sent')echo('returned');
+ }
+ write('result',title);write('detail',body);el('done').hidden=false;
+ el('done').scrollIntoView({block:'nearest'});
+}
+function tick(){
+ const remaining=Math.ceil((deadline-Date.now())/1000);
+ if(remaining<=0||remaining>360){finish('Invitation closed','Ask the sender for a fresh invitation.');return}
+ write('timer','{n} left',Math.floor(remaining/60)+':'+String(remaining%60).padStart(2,'0'));
+}
+function context(iv,kind){return {name:'AES-GCM',iv,additionalData:enc.encode('Twinwave/1/'+route+'/'+kind)}}
+function info(value,phone){
+ const a=document.createElement('a'),t=document.createElement('span');
+ t.textContent=value;t.dir='auto';
+ a.innerHTML=phone?'<svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path d="M4 3h5l1 5-3 2c1 3 4 6 7 7l2-3 5 1v5C10 23 1 11 4 3Z"/></svg>':'<svg width="17" height="17" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="2" y="4" rx="3" width="20" height="16"/><path d="m3 6 9 7 9-7"/></svg>';
+ if(phone&&/^[+0-9() .-]+$/.test(value))a.href='tel:'+value.replace(/[^+0-9]/g,'');
+ if(!phone&&/^[^@\s?]+@[^@\s?]+$/.test(value))a.href='mailto:'+encodeURIComponent(value).replace('%40','@');
+ a.append(t);el('info').append(a);
+}
+// Model recognition controls the optional popup. A missing model on a mobile
+// Android browser must not block the exchange. Never send the model to the relay.
+function recognized(model){
+ if(!model||model.length>100||/pixel|google|generic|unknown|emulator|simulator|tablet|sdk|android|\bpad\b/i.test(model))return false;
+ return /^(?:(?:samsung[ -])?SM-[AFGJMNRSZ]\d{3}[a-z0-9/-]*|(?:Samsung|Galaxy|OnePlus|Xiaomi|Redmi|POCO|Motorola|Moto|Nokia|HMD|Huawei|Honor|OPPO|Vivo|Realme|Sony|Xperia|ASUS|Zenfone|LG|Nothing|Infinix|Tecno|TCL|ZTE|Fairphone|Mi|ROG Phone)[ -][a-z0-9][a-z0-9 ._()+/-]*|(?:CPH|RMX|LE|NE|IN|XT|V)\d{4}[a-z0-9-]*|XQ-[A-Z]{2}\d\d|(?:2[0-9])(?:0[1-9]|1[0-2])[0-9][A-Z0-9]{4,6}[CGI]|(?:ABR|ADA|ALN|ALP|ALT|ANA|ANE|ANG|ART|BAL|BLA|BND|BNE|BRQ|BVL|CDY|CET|CLT|CPE|CTR|DCO|DNY|DUB|ELE|ELS|EVA|EVR|FIG|FNE|GLA|GOA|HBN|HBP|HLK|HLY|HMA|HUA|INE|JAD|JEF|JLN|JNY|LEM|LIO|LNA|LON|LYA|MAO|MAR|MGA|MHA|MLA|MNA|NAM|NCO|NEN|NIC|NOH|NXT|OCE|PAL|POT|PPA|PSD|REA|RNE|RTE|SEA|SLA|SNE|STK|TAS|TNA|VCE|VNA|VNE|VOG|VTR|WAS|WGR|WKG|YAL)-[A-Z]{1,3}\d{1,3}|(?:A0[0-9]{2}|A1[0-9]{2}))$/i.test(model);
+}
+async function phonePolicy(){
+ const ua=navigator.userAgent||'', hints=navigator.userAgentData;
+ if(/pixel/i.test(ua))return 'pixel';
+ if(/ipad|ipod|macintosh|tablet|windows phone|emulator|simulator/i.test(ua))return 'skip';
+ if(/\biPhone\b/i.test(ua)&&!/android/i.test(ua))return 'assist';
+ const mobile=/\bAndroid\b/i.test(ua)&&/\bMobile\b/i.test(ua);
+ if(!mobile&&!(hints?.mobile===true&&hints.platform==='Android'))return 'skip';
+ const legacy=(/;\s*([^;()]+?)\s+Build\//i.exec(ua)?.[1]||'').trim();
+ let model='';
+ if(typeof hints?.getHighEntropyValues==='function'){
+  let timeout;
+  try{
+   const detail=await Promise.race([hints.getHighEntropyValues(['model']),
+     new Promise(resolve=>{timeout=setTimeout(()=>resolve(null),1200)})]);
+   if(typeof detail?.model==='string')model=detail.model.trim();
+  }catch{}finally{clearTimeout(timeout)}
+ }
+ if(!model||model==='K')model=legacy;
+ if(/pixel/i.test(model))return 'pixel';
+ if(/tablet|emulator|simulator|^SM-[TX]\d{3}|\bpad\b/i.test(model))return 'skip';
+ return recognized(model)?'assist':'quiet';
+}
+async function confirmAssist(){
+ try{
+  if(!active||sending)return;
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const encrypted=await crypto.subtle.encrypt(context(iv,'assist'),key,new Uint8Array([1]));
+  const out=new Uint8Array(29);out.set(iv);out.set(new Uint8Array(encrypted),12);
+  const abort=new AbortController(), timeout=setTimeout(()=>abort.abort(),8000);
+  controller.signal.addEventListener('abort',()=>abort.abort(),{once:true});
+  try{
+   if(active&&!sending)await fetch(relay+'-assist',{method:'POST',headers:{'Content-Type':'text/plain'},body:out,credentials:'omit',redirect:'error',signal:abort.signal});
+  }finally{clearTimeout(timeout)}
+ }catch{} // Optional display signal. Keep save, decline and reply independent.
+}
+async function signal(kind,yes){
+ const iv=crypto.getRandomValues(new Uint8Array(12));
+ const encrypted=await crypto.subtle.encrypt(context(iv,kind),key,new Uint8Array([yes?1:0]));
+ const out=new Uint8Array(29);out.set(iv);out.set(new Uint8Array(encrypted),12);
+ const r=await fetch(relay+'-'+kind,{method:'POST',headers:{'Content-Type':'text/plain'},body:out,credentials:'omit',redirect:'error',signal:controller.signal});
+ if(!r.ok||!/received successfully/i.test(await r.text()))throw Error();
+}
+// A clipboard invitation accepts text only. Never render markup, fetch previews,
+// open links automatically or try to write to the clipboard without a click.
+function webLink(text){
+ const value=text.trim();
+ if(!/^https?:\/\//i.test(value)||/[\s\x00-\x1f\x7f<>"\\\u202a-\u202e\u2066-\u2069]/u.test(value))return null;
+ try{
+  const u=new URL(value);
+  return u.hostname&&!u.username&&!u.password&&['https:','http:'].includes(u.protocol)?u.href:null;
+ }catch{return null}
+}
+async function showText(text){
+ if(typeof text!=='string'||text.length>100000||!text.trim()||text.includes('\0'))throw Error();
+ const value=el('clipValue'),copy=el('copy'),hint=el('copyHint'),link=el('openLink');
+ value.textContent=text;
+ const address=webLink(text);
+ if(address){link.href=address;link.hidden=false}
+ copy.onclick=async()=>{
+  try{
+   await navigator.clipboard.writeText(text);
+   write(copy,'Copied');write(hint,'Ready to paste.');
+  }catch{
+   write(copy,'Copy');write(hint,'Touch and hold the text, then choose Copy.');
+   // Keep the full original text selectable even on browsers with no Clipboard API.
+   try{
+    const range=document.createRange();range.selectNodeContents(value);
+    const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);
+   }catch{}
+  }
+ };
+ message('Text received','Tap Copy, then paste it anywhere.');
+ el('clipPanel').hidden=false;el('status').className='success';echo('arrival');
+ active=false;clearInterval(timer);el('timer').hidden=true;
+ // Delivery confirms the text was displayed. Only the receiver controls Copy.
+ try{await signal('received',true)}catch{}
+}
+async function media(list){
+ const total=list.reduce((sum,f)=>sum+f.size,0);
+ if(!list.length||list.length>20||total>134217728||list.some(f=>!Number.isSafeInteger(f.size)||f.size<=0))throw Error();
+ message('Receiving files · {n}','Keep this page open.',list.length);
+ const res=await fetch(relay+'-media',{credentials:'omit',redirect:'error',cache:'no-store',signal:controller.signal});
+ if(!res.ok)throw Error();
+ const reader=res.body.getReader();
+ let pending=new Uint8Array(), received=0;
+ const progress=el('progress');progress.max=total;progress.hidden=false;
+ async function read(n){
+  const frame=new Uint8Array(n);
+  let offset=0;
+  while(offset<n){
+   if(!pending.length){const r=await reader.read();if(r.done)throw Error();pending=r.value}
+   const length=Math.min(n-offset,pending.length);
+   frame.set(pending.subarray(0,length),offset);offset+=length;pending=pending.subarray(length);
+  }
+  return frame;
+ }
+ const files=[];
+ for(const [i,f] of list.entries()){
+  const chunks=[];
+  for(let part=0,left=f.size;left>0;part++){
+   const length=Math.min(262144,left), box=await read(length+28);
+   chunks.push(await crypto.subtle.decrypt(context(box.subarray(0,12),'media/'+i+'/'+part),key,box.subarray(12)));
+   left-=length;received+=length;progress.value=received;
+   labels.delete(el('sub'));el('sub').textContent=Math.floor(100*received/total)+'% · '+f.name;
+  }
+  const type=/^(image\/(png|jpeg|webp|gif|avif|heif|heic)|video\/(mp4|webm|quicktime))$/.test(f.type)?f.type:'application/octet-stream';
+  files.push(new File(chunks,f.name,{type}));
+ }
+ if(pending.length||!(await reader.read()).done)throw Error();
+ for(const f of files){
+  const article=document.createElement('article'), url=URL.createObjectURL(f);
+  if(f.type.startsWith('image/')||f.type.startsWith('video/')){
+   const preview=document.createElement(f.type.startsWith('image/')?'img':'video');
+   preview.alt=f.name;preview.controls=true;preview.playsInline=true;preview.preload='metadata';
+   preview.onerror=()=>preview.remove();preview.src=url;article.append(preview);
+  }
+  const link=document.createElement('a');write(link,'Save {n}',f.name);link.href=url;link.download=f.name;link.className='btn';
+  if(/iPhone/i.test(navigator.userAgent)&&navigator.share&&navigator.canShare?.({files:[f]}))link.onclick=async e=>{
+   e.preventDefault();try{await navigator.share({files:[f]})}catch(err){if(err.name!=='AbortError'){link.onclick=null;write(link,'Download {n}',f.name)}}
+  };
+  article.append(link);el('files').append(article);
+ }
+ if(!active)return;
+ el('files').hidden=false;progress.hidden=true;
+ el('status').className='success';echo('arrival');
+ message('Ready to save','Choose a file below before closing this page.');
+ try{await signal('received',true)}catch{}
+ active=false;clearInterval(timer);el('timer').hidden=true;
+}
+function display(p){
+ if(!p.name||!p.vcard||!Array.isArray(p.phones)||!Array.isArray(p.emails))throw Error();
+ receiptTarget=p.replyReceipt;
+ el('person').textContent=p.name;el('job').textContent=p.job;
+ el('avatar').textContent=Array.from(p.name.trim())[0].toLocaleUpperCase();
+ if(['Lagoon','Dusk','Ember','Ink'].includes(p.style))el('card').classList.add(p.style);
+ if(p.photo&&p.photo.startsWith('/9j/')&&p.photo.length<=65536){
+  const img=document.createElement('img');img.src='data:image/jpeg;base64,'+p.photo;img.alt='';el('avatar').replaceChildren(img);
+ }
+ for(const entry of p.links||[]){
+  const url=new URL(entry.url);
+  if(url.protocol!=='https:'||url.username||url.password)continue;
+  const a=document.createElement('a');a.href=url.href;a.textContent=entry.name;
+  const arrow=document.createElementNS('http://www.w3.org/2000/svg','svg');
+  arrow.setAttribute('viewBox','0 0 16 16');arrow.setAttribute('aria-hidden','true');
+  const path=document.createElementNS(arrow.namespaceURI,'path');
+  path.setAttribute('d','M3 13L13 3M4 3H13V12');arrow.append(path);a.append(arrow);a.target='_blank';a.rel='noopener noreferrer';el('links').append(a);
+ }
+ if(!/iPhone/i.test(navigator.userAgent)){
+  write('how',el('pick').hidden?'Use keyboard autofill or enter the details you want to share.':'Choose your contact, then review the details before sending.');
+ }
+ p.phones.forEach(v=>info(v,true));p.emails.forEach(v=>info(v,false));
+ const file=new File([p.vcard],'Contact.vcf',{type:'text/vcard'});
+ const href=URL.createObjectURL(file);
+ el('save').href=href;
+ if(/Android/i.test(navigator.userAgent))el('save').download='Contact.vcf';
+ el('save').onclick=async e=>{
+  if(navigator.canShare?.({files:[file]})&&navigator.share){
+   e.preventDefault();
+   try{await navigator.share({files:[file]})}
+   catch(err){if(err.name!=='AbortError')el('save').onclick=null}
+  }
+ };
+ el('status').hidden=true;echo('arrival');el('card').hidden=false;el('reply').hidden=false;
+ el('privacy').hidden=false;el('tips').hidden=!/iPhone/i.test(navigator.userAgent);
+ if(p.assist===true&&showAssist){
+  const extra=document.createElement('span');
+  el('privacy').after(extra);extra.className='privacy';extra.style.display='block';
+  write(extra,'A private yes/no signal tells the sender whether to show Tap assist. Your phone model stays in this browser.');
+  extra.id='assistNote';
+  void confirmAssist();
+ }
+}
+el('pick').hidden=!(navigator.contacts&&typeof navigator.contacts.select==='function');
+el('pick').onclick=async()=>{
+ try{
+  const [c]=await navigator.contacts.select(['name','tel','email'],{multiple:false});
+  if(c){el('full').value=c.name?.[0]||'';el('phone').value=c.tel?.[0]||'';el('mail').value=c.email?.[0]||''}
+ }catch{write('feedback','You can use AutoFill in the Name field.')}
+};
+function clean(id){return el(id).value.trim()}
+// A successful relay POST only means that a reader downloaded the ciphertext.
+// Only the other phone confirms that this particular reply was accepted.
+async function checkReceipt(replyIv,signal){
+ const response=await fetch(relay+'-accepted',{credentials:'omit',redirect:'error',cache:'no-store',signal});
+ if(!response.ok||Number(response.headers.get('Content-Length'))>40)throw Error();
+ const reader=response.body.getReader(),buf=new Uint8Array(40);
+ let n=0;
+ for(;;){
+  const {done,value}=await reader.read();if(done)break;
+  if(n+value.length>buf.length)throw Error();
+  buf.set(value,n);n+=value.length;
+ }
+ if(n!==40)throw Error();
+ const receipt=new Uint8Array(await crypto.subtle.decrypt(context(buf.slice(0,12),'accepted'),key,buf.slice(12)));
+ if(receipt.length!==replyIv.length||!receipt.every((b,i)=>b===replyIv[i]))throw Error();
+}
+async function reply(skip){
+ if(!active||sending||!key||el('card').hidden)return;
+ const name=clean('full'),phone=clean('phone').replace(/[\u00a0\u202f]/g,' ').replace(/[\u2010-\u2014]/g,'-').replace(/[\u200e\u200f]/g,''),email=clean('mail');
+ const feedback=el('feedback');
+ if(!skip){
+  if(!name||name.length>200||(!phone&&!email)){write('feedback','Choose a name and at least a phone number or email.');return}
+  if(phone&&(!/^[+0-9()#*., xX-]{1,60}$/.test(phone)||!/[0-9]/.test(phone))){write('feedback','Check the number, or clear it to share just your email.');return}
+  if(email&&(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)||email.length>240)){write('feedback','Check the email, or clear it to share just your phone.');return}
+ }
+ sending=true;write('feedback','');el('share').disabled=true;el('skip').disabled=true;
+ write(skip?'skip':'share',skip?'Finishing…':'Sharing…');
+ const transfer=new AbortController(),timeout=setTimeout(()=>transfer.abort(),20000);
+ controller.signal.addEventListener('abort',()=>transfer.abort(),{once:true});
+ try{
+  const plain=enc.encode(JSON.stringify(skip?{action:'skip'}:{action:'share',name,phone,email}));
+  const iv=crypto.getRandomValues(new Uint8Array(12));
+  const cipher=new Uint8Array(await crypto.subtle.encrypt(context(iv,'reply'),key,plain));
+  const out=new Uint8Array(12+cipher.length);out.set(iv);out.set(cipher,12);
+  const res=await fetch(relay+'-reply',{method:'POST',headers:{'Content-Type':'text/plain'},body:out,credentials:'omit',redirect:'error',signal:transfer.signal});
+  if(!res.ok)throw Error();
+  const report=await res.text();
+  if(!/received successfully/i.test(report)||/aborted|\[ERROR\]/i.test(report))throw Error();
+  if(!active)return;
+  if(skip){finish('All set','Your details stayed on this phone.');return}
+  if(receiptTarget!=='inbox'&&receiptTarget!=='screen')throw Error();
+  write('share','Waiting for Twinwave…');
+  await checkReceipt(iv,transfer.signal);
+  if(active)finish('Contact sent',receiptTarget==='inbox'?'Saved in Twinwave → Contact inbox on the other phone.':'Check the details together on the other phone.');
+ }catch{
+  if(active)finish('No confirmation',receiptTarget==='inbox'?'Check Twinwave → Contact inbox on the other phone. If empty, tap again.':'Check the sending phone before trying again.');
+ }finally{clearTimeout(timeout);transfer.abort()}
+}
+// Capture the sender's routing hint before removing the private link from
+// history. The hint affects routing only, never authentication.
+function pixelPair(tag,clip){
+ if(/^T4A[A-Za-z0-9_-]{5}$/.test(tag))return false;
+ if(/^T4P[A-Za-z0-9_-]{5}$/.test(tag))return true;
+ return clip!=='c';
+}
+async function chooseReceiver(){
+ const fragment=parts[0].slice(1);
+ const fallback=location.origin+location.pathname+'?tap='+senderTag+'&browser=1#'+fragment;
+ const target='intent://receive/'+senderTag+'/'+fragment+'#Intent;scheme=twinwave;package=app.twinwave.next;S.browser_fallback_url='+encodeURIComponent(fallback)+';end';
+ el('status').className='';
+ message('Ready to receive','Choose how to open this transfer.');
+ el('openApp').href=target;
+ el('appChoice').hidden=false;
+ // No relay request until the user chooses. The app and page cannot both
+ // consume the single-use invitation just because Chrome opened the link.
+ await new Promise(resolve=>{
+  el('stayWeb').onclick=resolve;
+  controller.signal.addEventListener('abort',resolve,{once:true});
+ });
+ el('appChoice').hidden=true;el('openApp').removeAttribute('href');
+ el('stayWeb').onclick=null;
+}
+el('form').onsubmit=e=>{e.preventDefault();reply(false)};
+el('skip').onclick=()=>reply(true);
+el('timer').hidden=false;tick();if(!active)return;timer=setInterval(tick,1000);
+el('status').className='listening';
+message('Opening…','Keep both phones online.');
+try{
+ const bytes=Uint8Array.from(atob(secret.replace(/-/g,'+').replace(/_/g,'/')+'='),c=>c.charCodeAt(0));
+ key=await crypto.subtle.importKey('raw',bytes,'AES-GCM',false,['decrypt','encrypt']);
+ const policy=await phonePolicy();
+ if(!active)return;
+ if((policy==='pixel'&&pixelPair(senderTag,clipMode))||policy==='skip'){
+  el('status').className='';
+  const pixel=policy==='pixel';
+  message(pixel?'Use Pixel sharing':'Open on a phone',pixel?'Use built-in sharing between Pixels. No content was sent.':'Open a fresh link in your phone’s mobile browser.');
+  try{await signal('hello',false)}catch{}
+  active=false;clearInterval(timer);el('timer').hidden=true;return;
+ }
+ // Android has already resolved the scoped tap link. An unlinked phone can
+ // receive immediately. Keep manual handoff for older/custom page layouts.
+ if(policy==='pixel' && !clipMode && !stayWeb && location.pathname!=='/twinwave/tap'){
+  await chooseReceiver();
+  if(!active)return;
+  el('status').className='listening';
+ }
+ showAssist=policy==='assist';
+ await signal('hello',true);
+ message('Opening…','Keep this page open.');
+ const res=await fetch(relay+'-card' ,{credentials:'omit',redirect:'error',cache:'no-store',signal:controller.signal});
+ if(!res.ok||Number(res.headers.get('Content-Length'))>393216)throw Error();
+ const reader=res.body.getReader(), buf=new Uint8Array(393216);let size=0;
+ for(;;){const {done,value}=await reader.read();if(done)break;if(size+value.length>buf.length)throw Error();buf.set(value,size);size+=value.length}
+ const data=await crypto.subtle.decrypt(context(buf.slice(0,12),'card'),key,buf.slice(12,size));
+ if(active){
+  const p=JSON.parse(dec.decode(data));
+  document.documentElement.dataset.glow=['SKY','IRIS','CORAL'].includes(p.glow)?p.glow:'MINT';
+  if(clipMode){
+   if(!p||Object.keys(p).some(k=>k!=='text'&&k!=='glow'))throw Error();
+   await showText(p.text);
+  }else if(Array.isArray(p.files))await media(p.files);else display(p);
+ }
+}catch{el('progress').hidden=true;if(active)finish('Transfer interrupted','Check both connections. Ask the sender for a fresh invitation.')}
+})();
+</script>
+</body></html>
